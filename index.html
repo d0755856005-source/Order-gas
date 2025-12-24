@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <title>ORXY Gas Company | Order Gas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+
+    header {
+      background: #020617;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .container {
+      padding: 15px;
+    }
+
+    .product {
+      background: #020617;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .product button {
+      background: #22c55e;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .product button:hover {
+      background: #16a34a;
+    }
+
+    form {
+      background: #020617;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    form h3 {
+      text-align: center;
+      color: #38bdf8;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+    }
+
+    .send-btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .send-btns button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .whatsapp {
+      background: #25D366;
+    }
+
+    .sms {
+      background: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+<header>ORXY GAS COMPANY</header>
+
+<div class="container">
+
+  <!-- PRODUCTS -->
+  <div class="product">
+    <span>Mtungi mpya 15kg</span><span>80,000 TZS</span>
+    <button onclick="openForm('Mtungi mpya 15kg - 80,000 TZS')">Order</button>
+  </div>
+
+  <div class="product">
+    <span>Mtungi mpya 6kg (wenye vifaa)</span><span>42,000 TZS</span>
+    <button onclick="openForm('Mtungi mpya 6kg (wenye vifaa) - 42,000 TZS')">Order</button>
+  </div>
+
+  <div class="product">
+    <span>Mtungi mpya 6kg (bila vifaa)</span><span>37,000 TZS</span>
+    <button onclick="openForm('Mtungi mpya 6kg (bila vifaa) - 37,000 TZS')">Order</button>
+  </div>
+
+  <div class="product">
+    <span>Mtungi wa kubadilisha 15kg</span><span>53,000 TZS</span>
+    <button onclick="openForm('Mtungi wa kubadilisha 15kg - 53,000 TZS')">Order</button>
+  </div>
+
+  <div class="product">
+    <span>Mtungi wa kubadilisha 6kg</span><span>22,500 TZS</span>
+    <button onclick="openForm('Mtungi wa kubadilisha 6kg - 22,500 TZS')">Order</button>
+  </div>
+
+  <div class="product">
+    <span>Banner</span><span>5,000 TZS</span>
+    <button onclick="openForm('Banner - 5,000 TZS')">Order</button>
+  </div>
+
+  <div class="product">
+    <span>Figure</span><span>5,000 TZS</span>
+    <button onclick="openForm('Figure - 5,000 TZS')">Order</button>
+  </div>
+
+  <!-- ORDER FORM -->
+  <form id="orderForm">
+    <h3>Fomu ya Oda</h3>
+
+    <input type="text" id="makazi" placeholder="Makazi" required>
+    <input type="text" id="duka" placeholder="Jina la duka" required>
+    <input type="text" id="jina" placeholder="Jina la muagizaji" required>
+    <input type="text" id="bidhaa" readonly>
+    <input type="tel" id="simu" placeholder="Namba ya simu" required>
+    <input type="text" id="code" placeholder="Code ya uthibitisho" required>
+
+    <div class="send-btns">
+      <button type="button" class="whatsapp" onclick="sendWhatsApp()">WhatsApp</button>
+      <button type="button" class="sms" onclick="sendSMS()">SMS</button>
+    </div>
+  </form>
+
+</div>
+
+<script>
+  const whatsappNumber = "255714640188";
+  const smsNumber = "0714640188";
+
+  function openForm(product) {
+    orderForm.style.display = "block";
+    bidhaa.value = product;
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  function getMessage() {
+    return `ORXY GAS ORDER
+Makazi: ${makazi.value}
+Duka: ${duka.value}
+Jina: ${jina.value}
+Bidhaa: ${bidhaa.value}
+Simu: ${simu.value}
+Code: ${code.value}`;
+  }
+
+  function customerMessage() {
+    alert(
+      "Asante kwa kuchagua ORXY Gas Company kwa kununua mitungi imara,\n" +
+      "mzigo wako utafikishwa hivi karibuni ndani ya dakika 30 😉"
+    );
+  }
+
+  function sendWhatsApp() {
+    const msg = encodeURIComponent(getMessage());
+    window.location.href = `https://wa.me/${whatsappNumber}?text=${msg}`;
+    customerMessage();
+  }
+
+  function sendSMS() {
+    const msg = encodeURIComponent(getMessage());
+    window.location.href = `sms:${smsNumber}?body=${msg}`;
+    customerMessage();
+  }
+</script>
+
+</body>
+</html>
